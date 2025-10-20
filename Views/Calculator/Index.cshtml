@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Calculator";
+}
+
+<h2>Calculator</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label>Value A</label>
+        <input type="number" name="a" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label>Value B</label>
+        <input type="number" name="b" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <button type="submit" name="operation" value="add" class="btn btn-primary">Add</button>
+        <button type="submit" name="operation" value="divide" class="btn btn-danger">Divide</button>
+    </div>
+</form>
+
+@if (ViewData["Result"] != null)
+{
+    <p>Result: @ViewData["Result"]</p>
+}
+
+@if (ViewData["Error"] != null)
+{
+    <p class="text-danger">@ViewData["Error"]</p>
+}
